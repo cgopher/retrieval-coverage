@@ -1,0 +1,599 @@
+{
+  "case_id": "example-coverage",
+  "disclaimer": "示例输出，不是正式案例结果",
+  "status": "complete",
+  "reference_set": {
+    "version": "eb9cad4d70ebf84f",
+    "denominator_basis": "frozen_searchable_reference",
+    "eligible_count": 7,
+    "items": [
+      {
+        "ref_id": "R1",
+        "identity_key": "doi:10.1000/cool.1",
+        "role": "searchable",
+        "origin": "example/review"
+      },
+      {
+        "ref_id": "R10",
+        "identity_key": "doi:10.1000/cool.10",
+        "role": "searchable",
+        "origin": "example/review"
+      },
+      {
+        "ref_id": "R2",
+        "identity_key": "doi:10.1000/cool.2",
+        "role": "searchable",
+        "origin": "example/review"
+      },
+      {
+        "ref_id": "R3",
+        "identity_key": "doi:10.1000/cool.3",
+        "role": "searchable",
+        "origin": "example/review"
+      },
+      {
+        "ref_id": "R4",
+        "identity_key": "doi:10.1000/cool.4",
+        "role": "searchable",
+        "origin": "example/review"
+      },
+      {
+        "ref_id": "R5",
+        "identity_key": "doi:10.1000/cool.5",
+        "role": "searchable",
+        "origin": "example/review"
+      },
+      {
+        "ref_id": "R6",
+        "identity_key": "doi:10.1000/cool.6",
+        "role": "unusable",
+        "origin": "example/review"
+      },
+      {
+        "ref_id": "R7",
+        "identity_key": "doi:10.1000/cool.7",
+        "role": "not_imported",
+        "origin": "example/import-state"
+      },
+      {
+        "ref_id": "R8",
+        "identity_key": "doi:10.1000/cool.8",
+        "role": "searchable",
+        "origin": "example/review"
+      }
+    ],
+    "duplicates": [
+      {
+        "ref_id": "R9",
+        "duplicate_of": "R1",
+        "identity_key": "doi:10.1000/cool.1"
+      }
+    ],
+    "identifier_conflicts": []
+  },
+  "coverage": {
+    "baseline": {
+      "hits": 1,
+      "denominator": 7,
+      "omission": 6,
+      "basis": "frozen_searchable_reference"
+    },
+    "after_supplement": {
+      "hits": 2,
+      "denominator": 7,
+      "omission": 5,
+      "basis": "frozen_searchable_reference"
+    },
+    "newly_covered": 1
+  },
+  "hit_matrix": [
+    {
+      "ref_id": "R1",
+      "state": "hit",
+      "match_rule": "doi",
+      "record_id": "rec-r1",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref",
+      "phase": "baseline"
+    },
+    {
+      "ref_id": "R10",
+      "state": "miss",
+      "miss_class": "query_gap",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref"
+    },
+    {
+      "ref_id": "R2",
+      "state": "hit",
+      "match_rule": "doi",
+      "record_id": "rec-r2",
+      "query_id": "Q3",
+      "field": "title_abstract",
+      "source": "crossref",
+      "phase": "supplement"
+    },
+    {
+      "ref_id": "R3",
+      "state": "miss",
+      "miss_class": "time_window",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref"
+    },
+    {
+      "ref_id": "R4",
+      "state": "miss",
+      "miss_class": "source_absent",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref,europepmc"
+    },
+    {
+      "ref_id": "R5",
+      "state": "miss",
+      "miss_class": "source_not_queried",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "europepmc"
+    },
+    {
+      "ref_id": "R6",
+      "state": "unusable",
+      "match_rule": "",
+      "query_id": null,
+      "field": null,
+      "source": "example/review"
+    },
+    {
+      "ref_id": "R7",
+      "state": "not_imported",
+      "match_rule": "",
+      "query_id": null,
+      "field": null,
+      "source": "example/import-state"
+    },
+    {
+      "ref_id": "R8",
+      "state": "miss",
+      "miss_class": "id_anomaly",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref"
+    }
+  ],
+  "baseline_misses": [
+    {
+      "ref_id": "R10",
+      "miss_class": "query_gap",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref",
+      "record_id": "",
+      "evidence": "适用查询的内容词没有出现在题名、摘要或关键词中。",
+      "resolved_by": null
+    },
+    {
+      "ref_id": "R2",
+      "miss_class": "field_narrow",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref",
+      "record_id": "",
+      "evidence": "查询 Q1 的词出现在摘要或关键词中，但字段 title 覆盖不到。",
+      "resolved_by": "Q3"
+    },
+    {
+      "ref_id": "R3",
+      "miss_class": "time_window",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref",
+      "record_id": "",
+      "evidence": "年份 2001 落在全部基线查询窗口之外：Q1:2015-2020",
+      "resolved_by": null
+    },
+    {
+      "ref_id": "R4",
+      "miss_class": "source_absent",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref,europepmc",
+      "record_id": "",
+      "evidence": "已核对来源索引 crossref,europepmc，其中没有该标识。",
+      "resolved_by": null
+    },
+    {
+      "ref_id": "R5",
+      "miss_class": "source_not_queried",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "europepmc",
+      "record_id": "",
+      "evidence": "索引显示收录于 europepmc，基线查询只覆盖 crossref。",
+      "resolved_by": null
+    },
+    {
+      "ref_id": "R8",
+      "miss_class": "id_anomaly",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref",
+      "record_id": "rec-collision",
+      "evidence": "查询词已落到检索字段，但记录 rec-collision 与参考条目标识、年份或作者冲突，拒绝并成命中。",
+      "resolved_by": null
+    }
+  ],
+  "residuals": [
+    {
+      "ref_id": "R10",
+      "miss_class": "query_gap",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref",
+      "record_id": "",
+      "evidence": "适用查询的内容词没有出现在题名、摘要或关键词中。",
+      "resolved_by": null
+    },
+    {
+      "ref_id": "R3",
+      "miss_class": "time_window",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref",
+      "record_id": "",
+      "evidence": "年份 2001 落在全部基线查询窗口之外：Q1:2015-2020",
+      "resolved_by": null
+    },
+    {
+      "ref_id": "R4",
+      "miss_class": "source_absent",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref,europepmc",
+      "record_id": "",
+      "evidence": "已核对来源索引 crossref,europepmc，其中没有该标识。",
+      "resolved_by": null
+    },
+    {
+      "ref_id": "R5",
+      "miss_class": "source_not_queried",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "europepmc",
+      "record_id": "",
+      "evidence": "索引显示收录于 europepmc，基线查询只覆盖 crossref。",
+      "resolved_by": null
+    },
+    {
+      "ref_id": "R8",
+      "miss_class": "id_anomaly",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref",
+      "record_id": "rec-collision",
+      "evidence": "查询词已落到检索字段，但记录 rec-collision 与参考条目标识、年份或作者冲突，拒绝并成命中。",
+      "resolved_by": null
+    }
+  ],
+  "supplements": [
+    {
+      "query_id": "Q2",
+      "text": "liquid cooling facility",
+      "field": "title",
+      "source": "crossref",
+      "new_reference_hits": [],
+      "marginal_gain": 0,
+      "counts_as_improvement": false
+    },
+    {
+      "query_id": "Q3",
+      "text": "liquid cooling data centers",
+      "field": "title_abstract",
+      "source": "crossref",
+      "new_reference_hits": [
+        "R2"
+      ],
+      "marginal_gain": 1,
+      "counts_as_improvement": true
+    }
+  ],
+  "rejected_near_matches": [
+    {
+      "ref_id": "R8",
+      "record_id": "rec-collision",
+      "query_id": "Q1",
+      "source": "crossref",
+      "reason": "题名相同，但标识、年份或作者冲突"
+    }
+  ],
+  "extras_outside_reference": [
+    {
+      "record_id": "rec-extra",
+      "query_id": "Q1",
+      "source": "crossref",
+      "title": "Unrelated survey of office HVAC",
+      "doi": "10.1000/extra.1"
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "Q1",
+      "phase": "baseline",
+      "field": "title",
+      "source": "crossref",
+      "text": "liquid cooling data centers",
+      "year_start": 2015,
+      "year_end": 2020
+    },
+    {
+      "query_id": "Q2",
+      "phase": "supplement",
+      "field": "title",
+      "source": "crossref",
+      "text": "liquid cooling facility",
+      "year_start": 2015,
+      "year_end": 2020
+    },
+    {
+      "query_id": "Q3",
+      "phase": "supplement",
+      "field": "title_abstract",
+      "source": "crossref",
+      "text": "liquid cooling data centers",
+      "year_start": 2015,
+      "year_end": 2020
+    }
+  ],
+  "uncertainty": [
+    "相同标识的重复参考条目已合并，不重复计入分母。",
+    "尚未导入的记录不算检索漏检。"
+  ],
+  "limits": [
+    "分母是冻结后的可检索参考集，不是检索结果条数。",
+    "脚本不访问实时网络，也不编造全文、被引或收录状态。",
+    "撤稿、无法获取、标识冲突和尚未导入不进入分母，但保留在台账中。"
+  ],
+  "sources": [
+    "crossref",
+    "europepmc"
+  ],
+  "records": [
+    {
+      "ref_id": "R1",
+      "state": "hit",
+      "match_rule": "doi",
+      "record_id": "rec-r1",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref",
+      "phase": "baseline"
+    },
+    {
+      "ref_id": "R10",
+      "state": "miss",
+      "miss_class": "query_gap",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref"
+    },
+    {
+      "ref_id": "R2",
+      "state": "hit",
+      "match_rule": "doi",
+      "record_id": "rec-r2",
+      "query_id": "Q3",
+      "field": "title_abstract",
+      "source": "crossref",
+      "phase": "supplement"
+    },
+    {
+      "ref_id": "R3",
+      "state": "miss",
+      "miss_class": "time_window",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref"
+    },
+    {
+      "ref_id": "R4",
+      "state": "miss",
+      "miss_class": "source_absent",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref,europepmc"
+    },
+    {
+      "ref_id": "R5",
+      "state": "miss",
+      "miss_class": "source_not_queried",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "europepmc"
+    },
+    {
+      "ref_id": "R6",
+      "state": "unusable",
+      "match_rule": "",
+      "query_id": null,
+      "field": null,
+      "source": "example/review"
+    },
+    {
+      "ref_id": "R7",
+      "state": "not_imported",
+      "match_rule": "",
+      "query_id": null,
+      "field": null,
+      "source": "example/import-state"
+    },
+    {
+      "ref_id": "R8",
+      "state": "miss",
+      "miss_class": "id_anomaly",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref"
+    }
+  ],
+  "evidence": {
+    "queries": [
+      {
+        "query_id": "Q1",
+        "phase": "baseline",
+        "field": "title",
+        "source": "crossref",
+        "text": "liquid cooling data centers",
+        "year_start": 2015,
+        "year_end": 2020
+      },
+      {
+        "query_id": "Q2",
+        "phase": "supplement",
+        "field": "title",
+        "source": "crossref",
+        "text": "liquid cooling facility",
+        "year_start": 2015,
+        "year_end": 2020
+      },
+      {
+        "query_id": "Q3",
+        "phase": "supplement",
+        "field": "title_abstract",
+        "source": "crossref",
+        "text": "liquid cooling data centers",
+        "year_start": 2015,
+        "year_end": 2020
+      }
+    ],
+    "baseline_misses": [
+      {
+        "ref_id": "R10",
+        "miss_class": "query_gap",
+        "query_id": "Q1",
+        "field": "title",
+        "source": "crossref",
+        "record_id": "",
+        "evidence": "适用查询的内容词没有出现在题名、摘要或关键词中。",
+        "resolved_by": null
+      },
+      {
+        "ref_id": "R2",
+        "miss_class": "field_narrow",
+        "query_id": "Q1",
+        "field": "title",
+        "source": "crossref",
+        "record_id": "",
+        "evidence": "查询 Q1 的词出现在摘要或关键词中，但字段 title 覆盖不到。",
+        "resolved_by": "Q3"
+      },
+      {
+        "ref_id": "R3",
+        "miss_class": "time_window",
+        "query_id": "Q1",
+        "field": "title",
+        "source": "crossref",
+        "record_id": "",
+        "evidence": "年份 2001 落在全部基线查询窗口之外：Q1:2015-2020",
+        "resolved_by": null
+      },
+      {
+        "ref_id": "R4",
+        "miss_class": "source_absent",
+        "query_id": "Q1",
+        "field": "title",
+        "source": "crossref,europepmc",
+        "record_id": "",
+        "evidence": "已核对来源索引 crossref,europepmc，其中没有该标识。",
+        "resolved_by": null
+      },
+      {
+        "ref_id": "R5",
+        "miss_class": "source_not_queried",
+        "query_id": "Q1",
+        "field": "title",
+        "source": "europepmc",
+        "record_id": "",
+        "evidence": "索引显示收录于 europepmc，基线查询只覆盖 crossref。",
+        "resolved_by": null
+      },
+      {
+        "ref_id": "R8",
+        "miss_class": "id_anomaly",
+        "query_id": "Q1",
+        "field": "title",
+        "source": "crossref",
+        "record_id": "rec-collision",
+        "evidence": "查询词已落到检索字段，但记录 rec-collision 与参考条目标识、年份或作者冲突，拒绝并成命中。",
+        "resolved_by": null
+      }
+    ],
+    "rejected_near_matches": [
+      {
+        "ref_id": "R8",
+        "record_id": "rec-collision",
+        "query_id": "Q1",
+        "source": "crossref",
+        "reason": "题名相同，但标识、年份或作者冲突"
+      }
+    ],
+    "sources": [
+      "crossref",
+      "europepmc"
+    ]
+  },
+  "omissions": [
+    {
+      "ref_id": "R10",
+      "miss_class": "query_gap",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref",
+      "record_id": "",
+      "evidence": "适用查询的内容词没有出现在题名、摘要或关键词中。",
+      "resolved_by": null
+    },
+    {
+      "ref_id": "R3",
+      "miss_class": "time_window",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref",
+      "record_id": "",
+      "evidence": "年份 2001 落在全部基线查询窗口之外：Q1:2015-2020",
+      "resolved_by": null
+    },
+    {
+      "ref_id": "R4",
+      "miss_class": "source_absent",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref,europepmc",
+      "record_id": "",
+      "evidence": "已核对来源索引 crossref,europepmc，其中没有该标识。",
+      "resolved_by": null
+    },
+    {
+      "ref_id": "R5",
+      "miss_class": "source_not_queried",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "europepmc",
+      "record_id": "",
+      "evidence": "索引显示收录于 europepmc，基线查询只覆盖 crossref。",
+      "resolved_by": null
+    },
+    {
+      "ref_id": "R8",
+      "miss_class": "id_anomaly",
+      "query_id": "Q1",
+      "field": "title",
+      "source": "crossref",
+      "record_id": "rec-collision",
+      "evidence": "查询词已落到检索字段，但记录 rec-collision 与参考条目标识、年份或作者冲突，拒绝并成命中。",
+      "resolved_by": null
+    }
+  ]
+}

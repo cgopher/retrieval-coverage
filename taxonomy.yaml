@@ -1,0 +1,23 @@
+# 漏检只许归入下列类别。判定必须能指到查询、字段和来源。
+classes:
+  - id: query_gap
+    label: 查询词未覆盖
+    repair: 用漏检文献中的区分性表述构造新查询。只换同义词且命中集合不变时，不得记为收益。
+  - id: field_narrow
+    label: 检索字段过窄
+    repair: 保持查询词，把字段从题名或关键词扩到实际含有这些词的字段。
+  - id: time_window
+    label: 时间窗截断
+    repair: 放宽已声明的年份边界，并记录新旧窗口。
+  - id: source_absent
+    label: 来源库未收录
+    repair: 仅当案例给出的来源索引已核对且确实没有该记录时使用。不要改写成笼统的数据库不全。
+  - id: source_not_queried
+    label: 已收录但未查该来源
+    repair: 对已经收录该文献的来源补一次查询。这不是来源库未收录。
+  - id: id_anomaly
+    label: 标识异常
+    repair: 不把题名相近但标识、年份或作者冲突的记录并成命中，转入人工裁决。
+  - id: unattributed
+    label: 证据不足
+    repair: 停止归因。写明缺的是索引、窗口还是查询式，不要猜一个类别。

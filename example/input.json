@@ -1,0 +1,195 @@
+{
+  "label": "示例",
+  "case_id": "example-coverage",
+  "index_checked_sources": ["crossref", "europepmc"],
+  "reference_items": [
+    {
+      "ref_id": "R1",
+      "doi": "10.1000/cool.1",
+      "title": "Liquid cooling for data centers",
+      "year": 2018,
+      "first_author": "Chen, Wei",
+      "availability": "eligible",
+      "import_state": "imported",
+      "present_in_sources": ["crossref"],
+      "origin": "example/review"
+    },
+    {
+      "ref_id": "R2",
+      "doi": "10.1000/cool.2",
+      "title": "Warehouse thermal systems",
+      "year": 2019,
+      "first_author": "Singh",
+      "abstract": "Liquid cooling for data centers using dielectric fluid",
+      "availability": "eligible",
+      "import_state": "imported",
+      "present_in_sources": ["crossref"],
+      "origin": "example/review"
+    },
+    {
+      "ref_id": "R3",
+      "doi": "10.1000/cool.3",
+      "title": "Early chilled water study",
+      "year": 2001,
+      "first_author": "Brown",
+      "availability": "eligible",
+      "import_state": "imported",
+      "present_in_sources": ["crossref"],
+      "origin": "example/review"
+    },
+    {
+      "ref_id": "R4",
+      "doi": "10.1000/cool.4",
+      "title": "Publisher only heat pipe note",
+      "year": 2017,
+      "first_author": "Wang",
+      "availability": "eligible",
+      "import_state": "imported",
+      "present_in_sources": [],
+      "origin": "example/review"
+    },
+    {
+      "ref_id": "R5",
+      "doi": "10.1000/cool.5",
+      "title": "District plant survey",
+      "year": 2016,
+      "first_author": "Garcia",
+      "availability": "eligible",
+      "import_state": "imported",
+      "present_in_sources": ["europepmc"],
+      "origin": "example/review"
+    },
+    {
+      "ref_id": "R6",
+      "doi": "10.1000/cool.6",
+      "title": "Retracted cooling trial",
+      "year": 2018,
+      "first_author": "Nguyen",
+      "availability": "retracted",
+      "import_state": "imported",
+      "present_in_sources": ["crossref"],
+      "origin": "example/review"
+    },
+    {
+      "ref_id": "R7",
+      "doi": "10.1000/cool.7",
+      "title": "Not yet imported survey",
+      "year": 2019,
+      "first_author": "Rossi",
+      "availability": "eligible",
+      "import_state": "not_imported",
+      "present_in_sources": ["crossref"],
+      "origin": "example/import-state"
+    },
+    {
+      "ref_id": "R8",
+      "doi": "10.1000/cool.8",
+      "title": "Liquid cooling data centers collision study",
+      "year": 2016,
+      "first_author": "Li",
+      "availability": "eligible",
+      "import_state": "imported",
+      "present_in_sources": ["crossref"],
+      "origin": "example/review"
+    },
+    {
+      "ref_id": "R9",
+      "doi": "10.1000/cool.1",
+      "title": "Liquid cooling for data centers",
+      "year": 2018,
+      "first_author": "Chen, Wei",
+      "availability": "eligible",
+      "import_state": "imported",
+      "present_in_sources": ["crossref"],
+      "origin": "example/duplicate"
+    },
+    {
+      "ref_id": "R10",
+      "doi": "10.1000/cool.10",
+      "title": "Zeolite coated cold plates",
+      "year": 2016,
+      "first_author": "Garcia",
+      "abstract": "Zeolite coating on metal surfaces",
+      "availability": "eligible",
+      "import_state": "imported",
+      "present_in_sources": ["crossref"],
+      "origin": "example/review"
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "Q1",
+      "phase": "baseline",
+      "field": "title",
+      "source": "crossref",
+      "text": "liquid cooling data centers",
+      "year_start": 2015,
+      "year_end": 2020
+    },
+    {
+      "query_id": "Q2",
+      "phase": "supplement",
+      "field": "title",
+      "source": "crossref",
+      "text": "liquid cooling facility",
+      "year_start": 2015,
+      "year_end": 2020
+    },
+    {
+      "query_id": "Q3",
+      "phase": "supplement",
+      "field": "title_abstract",
+      "source": "crossref",
+      "text": "liquid cooling data centers",
+      "year_start": 2015,
+      "year_end": 2020
+    }
+  ],
+  "records": [
+    {
+      "record_id": "rec-r1",
+      "query_id": "Q1",
+      "source": "crossref",
+      "doi": "https://doi.org/10.1000/cool.1",
+      "title": "Liquid cooling for data centers",
+      "year": 2018,
+      "first_author": "Wei Chen"
+    },
+    {
+      "record_id": "rec-extra",
+      "query_id": "Q1",
+      "source": "crossref",
+      "doi": "10.1000/extra.1",
+      "title": "Unrelated survey of office HVAC",
+      "year": 2018,
+      "first_author": "Adams"
+    },
+    {
+      "record_id": "rec-collision",
+      "query_id": "Q1",
+      "source": "crossref",
+      "doi": "10.1000/other.8",
+      "title": "Liquid cooling data centers collision study",
+      "year": 2016,
+      "first_author": "Li"
+    },
+    {
+      "record_id": "rec-r1-again",
+      "query_id": "Q2",
+      "source": "crossref",
+      "doi": "10.1000/cool.1",
+      "title": "Liquid cooling for data centers",
+      "year": 2018,
+      "first_author": "Chen"
+    },
+    {
+      "record_id": "rec-r2",
+      "query_id": "Q3",
+      "source": "crossref",
+      "doi": "10.1000/cool.2",
+      "title": "Warehouse thermal systems",
+      "year": 2019,
+      "first_author": "Singh"
+    }
+  ]
+}
